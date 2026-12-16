@@ -26,7 +26,7 @@ RASM_MAP = {
     "ه": "ه", "\u0629": "ه", "\u06c1": "ه", "\u06c0": "ه",
 }
 
-# In rapid Rik'a: closed-loop ف/ق/م/و can look alike, د/ر/ز merge at word ends, and ن/ی/ٮ share curves
+# In rapid Rik'a, د/ر/ز may merge and ن/ی/ٮ share curves.
 LOOSE_MAP = {
     "ا": "A", "ٮ": "B", "ں": "B", "ی": "B",
     "ح": "J", "د": "R", "ر": "R",
@@ -36,7 +36,7 @@ LOOSE_MAP = {
 
 GENRES = [
     "arzuhal", "tezkire", "irade", "mazbata", "tahrirat",
-    "telgraf", "derkenar", "elkab", "hatime", "tarih", "ekler",
+    "telgraf", "mektub", "temessuk", "derkenar", "elkab", "hatime", "tarih", "ekler",
 ]
 
 LEXICON = [
@@ -67,6 +67,7 @@ LEXICON = [
     {"sigil": "", "rank": "", "ottoman": "اول بابده امر و فرمان حضرت من له الامرکدر", "latin": "ol bâbda emr ü fermân hazret-i men-lehü'l-emrindir", "genre": "hatime", "meaning": "Arzuhal ve dilekçelerin standart kapanış duası."},
     {"sigil": "", "rank": "", "ottoman": "اول بابده امر و فرمان حضرت ولی الامرکدر", "latin": "ol bâbda emr ü fermân hazret-i veliyyü'l-emrindir", "genre": "hatime", "meaning": "Resmî tezkire, mazbata ve irâde tebliğlerinin standart kapanış cümlesi."},
     {"sigil": "", "rank": "", "ottoman": "اول بابده اراده افندمکدر", "latin": "ol bâbda irâde efendimindir", "genre": "hatime", "meaning": "Tezkire-i Sâmiye (Sadrazamdan Mâbeyn Başkâtibine) ve üstten asta tezkire kapanışı."},
+    {"sigil": "", "rank": "", "ottoman": "اول بابده امر و اراده افندم حضرتلرینکدر", "latin": "ol bâbda emr ü irâde efendim hazretlerinindir", "genre": "hatime", "meaning": "Yüksek makamlar arası tezkirelerde görülen kapanış."},
 
     # --- IRADE-I SENIYYE & MABEYN ---
     {"sigil": "", "rank": "", "ottoman": "رسیدهٔ دست تعظیم اولان اشبو تذکرهٔ سامیهٔ صدارت‌پناهیلری", "latin": "resîde-i dest-i ta'zîm olan işbu tezkire-i sâmiye-i sadâret-penâhîleri", "genre": "irade", "meaning": "Mâbeyn Başkitâbetinin İrâde-i Seniyye tebliğ giriş klişesi."},
@@ -80,9 +81,12 @@ LEXICON = [
     {"sigil": "", "rank": "", "ottoman": "مشارالیه / مومی‌الیه / مرقوم", "latin": "müşârün-ileyh / mûmâ-ileyh / merkûm", "genre": "tahrirat", "meaning": "Yüksek / orta / sıradan rütbeli şahıslara metin içi geri atıf zamirleri."},
     {"sigil": "", "rank": "", "ottoman": "باب عالیجه اقتضاسنک اجراسی / ایفای مقتضاسی", "latin": "Bâb-ı Âlîce iktizâsının icrâsı / îfâ-yı muktezâsı", "genre": "tezkire", "meaning": "'Gereğinin yapılması' Bâbıâli işlem klişesi."},
     {"sigil": "", "rank": "", "ottoman": "مخالفم", "latin": "muhâlifim", "genre": "mazbata", "meaning": "Meclis mazbatalarında karara katılmayan üyenin mühür üstü şerhi."},
-    {"sigil": "", "rank": "", "ottoman": "باعث تحریر تمسک اولدر که", "latin": "bâis-i tahrîr-i temessük oldur ki", "genre": "tahrirat", "meaning": "Borç, kira ve satış senetlerinin (temessük) klasik giriş ibaresi."},
+    {"sigil": "", "rank": "", "ottoman": "الحقیر", "latin": "el-hakîr", "genre": "mektub", "meaning": "Mektupta imzanın önündeki tevazu ibaresi (plate_10, üst örnek)."},
+    {"sigil": "", "rank": "", "ottoman": "وصل", "latin": "vusile", "genre": "mektub", "meaning": "Varış kaydında 'ulaştı' anlamında okunabilir. Yazılış ve varış tarihlerini ayırın (plate_10)."},
+    {"sigil": "", "rank": "", "ottoman": "باعث تحریر تمسک اولدر که", "latin": "bâis-i tahrîr-i temessük oldur ki", "genre": "temessuk", "meaning": "Borç, kira ve satış senetlerinin (temessük) klasik giriş ibaresi."},
+    {"sigil": "", "rank": "", "ottoman": "شهود الحال", "latin": "şühûdü'l-hâl", "genre": "temessuk", "meaning": "Şahit listesini başlatan ibare."},
     {"sigil": "", "rank": "", "ottoman": "ورقهٔ صحیحه / تمغای دولت علیه", "latin": "varaka-i sahîha / tamga-i Devlet-i Aliyye", "genre": "arzuhal", "meaning": "1845 (H. 1261) sonrası damgalı resmî arzuhal ve senet kağıtlarındaki soğuk/matbu damga ibaresi (`plate_13`)."},
-    {"sigil": "", "rank": "", "ottoman": "سند یازلمق ایچون ورقه در / قیمت غروش", "latin": "sened yazılmak içün varakadır / kıymet guruş", "genre": "tahrirat", "meaning": "Evrâk-ı nisbiyye (meblağ aralıklı damgalı borç/ibrâ senetleri) üst damga ibaresi (`plate_13`)."},
+    {"sigil": "", "rank": "", "ottoman": "سند یازلمق ایچون ورقه در / قیمت غروش", "latin": "sened yazılmak içün varakadır / kıymet guruş", "genre": "temessuk", "meaning": "Evrâk-ı nisbiyye (meblağ aralıklı damgalı borç/ibrâ senetleri) üst damga ibaresi (`plate_13`)."},
     {"sigil": "", "rank": "", "ottoman": "تلغرافنامه", "latin": "telgrafnâme", "genre": "telgraf", "meaning": "Telgraf belgesi başlığı."},
 
     # --- DERKENAR & DRAFT ANNOTATIONS ---
@@ -109,17 +113,27 @@ LEXICON = [
     {"sigil": "ل", "rank": "", "ottoman": "شوال", "latin": "Şevvâl (10. Hicrî ay)", "genre": "tarih", "meaning": "Tarih satırında 10. Hicrî ay rumuzu."},
     {"sigil": "ذا", "rank": "", "ottoman": "ذی القعده", "latin": "Zilkade (11. Hicrî ay)", "genre": "tarih", "meaning": "Tarih satırında 11. Hicrî ay rumuzu."},
     {"sigil": "ذ", "rank": "", "ottoman": "ذی الحجه", "latin": "Zilhicce (12. Hicrî ay)", "genre": "tarih", "meaning": "Tarih satırında 12. Hicrî ay rumuzu."},
-    {"sigil": "", "rank": "", "ottoman": "مارت / نیسان / مایس / حزیران / تموز / اغستوس / ایلول / تشرین اول / تشرین ثانی / کانون اول / کانون ثانی / شباط",
-     "latin": "Mart(3), Nîsân(4), Mayıs(5), Hazîrân(6), Temmûz(7), Ağustos(8), Eylûl(9), Teşrîn-i Evvel(10), Teşrîn-i Sânî(11), Kânûn-ı Evvel(12), Kânûn-ı Sânî(1), Şubât(2)",
-     "genre": "tarih", "meaning": "Rûmî / Malî takvim ayları."},
 ]
+
+# Use the same month numbers as the date CLI, even for years starting in March.
+RUMI_MONTH_NAMES = (
+    ("کانون ثانی", "Kânûn-ı Sânî"), ("شباط", "Şubât"), ("مارت", "Mart"),
+    ("نیسان", "Nîsân"), ("مایس", "Mayıs"), ("حزیران", "Hazîrân"),
+    ("تموز", "Temmûz"), ("اغستوس", "Ağustos"), ("ایلول", "Eylûl"),
+    ("تشرین اول", "Teşrîn-i Evvel"), ("تشرین ثانی", "Teşrîn-i Sânî"), ("کانون اول", "Kânûn-ı Evvel"),
+)
+LEXICON.extend(
+    {"sigil": "", "rank": "", "ottoman": ottoman, "latin": latin, "genre": "tarih",
+     "month": month, "meaning": f"Rûmî / Malî takvim için ay numarası {month}."}
+    for month, (ottoman, latin) in enumerate(RUMI_MONTH_NAMES, 1)
+)
 
 
 def to_rasm(s: str, loose: bool = False) -> str:
     out = []
     for ch in unicodedata.normalize("NFKC", s):
         cat = unicodedata.category(ch)
-        if cat.startswith(("M", "C", "Z")) or ch in ("-", "/", ".", "،", "؛"):
+        if cat.startswith(("M", "C", "Z")) or ch in ("-", "/", ".", "،", "؛", "\u0640"):
             continue
         r = RASM_MAP.get(ch, ch)
         if loose:
@@ -129,9 +143,10 @@ def to_rasm(s: str, loose: bool = False) -> str:
 
 
 def _search_key(s: str) -> str:
-    folded = s.replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
-    decomposed = unicodedata.normalize("NFD", folded)
-    return "".join(c for c in decomposed if not unicodedata.combining(c) and c not in ("'", "’", "‘", "-", " "))
+    folded = s.lower().replace("ı", "i").translate(str.maketrans("\u064a\u0643", "یک"))
+    decomposed = unicodedata.normalize("NFKD", folded)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)
+                   and not c.isspace() and c not in "'’‘-\u200c\u0640")
 
 
 def _levenshtein_le1(a: str, b: str) -> bool:
@@ -207,9 +222,11 @@ def search_lexicon(rasm_q: str = None, sigil_q: str = None, elkab_q: str = None,
             ek = _search_key(elkab_q)
             er = to_rasm(elkab_q, loose=not strict)
             hay = _search_key(f"{item['rank']} {item['latin']} {item['meaning']}")
-            if not ((ek and ek in hay) or (er and er in to_rasm(item["ottoman"], loose=not strict))):
+            skeleton = to_rasm(item["ottoman"], loose=not strict)
+            if not ((ek and ek in hay) or (er and er in skeleton)):
                 continue
-            rank_score, match_type = 1, "elkab"
+            exact = ek in (item["rank"], _search_key(item["latin"])) or er == skeleton
+            rank_score, match_type = (1 if exact else 2), "elkab"
         if rasm_q is not None:
             m = _match_rasm_entry(rasm_q, item["ottoman"], strict=strict)
             if not m:
@@ -218,8 +235,10 @@ def search_lexicon(rasm_q: str = None, sigil_q: str = None, elkab_q: str = None,
         if text_q is not None:
             tk = _search_key(text_q)
             hay = _search_key(f"{item['sigil']} {item['rank']} {item['ottoman']} {item['latin']} {item['meaning']}")
-            if not tk or (tk not in hay and text_q.strip() not in item["ottoman"]):
+            if not tk or tk not in hay:
                 continue
+            exact = tk in (_search_key(item["ottoman"]), _search_key(item["latin"]))
+            rank_score, match_type = (1 if exact else 2), "query"
         out = dict(item)
         out["match_type"] = match_type
         scored.append((rank_score, out))
@@ -238,7 +257,7 @@ def lint_ottoman_unicode(text: str) -> dict:
     }
     for d in range(0x06F0, 0x06FA):
         FORBIDDEN[chr(d)] = (f"Persian digit {chr(d)} (U+{d:04X})",
-                             f"Use Eastern Arabic-Indic digit {chr(d - 0x90)} (U+{d - 0x90:04X})")
+                             f"Use Arabic-Indic digit {chr(d - 0x90)} (U+{d - 0x90:04X})")
     violations = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for col, ch in enumerate(line, 1):
@@ -275,7 +294,7 @@ def main():
             try:
                 with open(raw[1:], "r", encoding="utf-8") as f:
                     raw = f.read()
-            except OSError as exc:
+            except (OSError, UnicodeError) as exc:
                 ap.error(str(exc))
         res = lint_ottoman_unicode(raw)
         print(json.dumps(res, ensure_ascii=False, indent=2))

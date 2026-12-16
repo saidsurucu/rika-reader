@@ -153,12 +153,15 @@ def enhance_ink(img: Image.Image, contrast: float = 1.35, sharpness: float = 1.6
 _ROTATIONS = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_90}
 
 
-def rotate_clockwise(img: Image.Image, degrees: int = 0) -> Image.Image:
-    if degrees == 0:
+def rotate_clockwise(img: Image.Image, degrees: float = 0) -> Image.Image:
+    if not math.isfinite(degrees):
+        raise ValueError("--rotate must be a finite angle.")
+    angle = degrees % 360
+    if angle == 0:
         return img
-    if degrees not in _ROTATIONS:
-        raise ValueError("--rotate must be 0, 90, 180 or 270.")
-    return img.transpose(_ROTATIONS[degrees])
+    if angle in _ROTATIONS:
+        return img.transpose(_ROTATIONS[angle])
+    return img.rotate(-angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor="white")
 
 
 def _load_font(size: int):
@@ -224,7 +227,7 @@ def make_columns(img: Image.Image, out_dir: str, prefix: str, columns: int = 3, 
     return {"mode": "columns_rtl", "count": len(outputs), "columns": outputs}
 
 
-def make_crop(img: Image.Image, out_path: str, box_str: str, upscale: float = 2.5, rotate: int = 0) -> dict:
+def make_crop(img: Image.Image, out_path: str, box_str: str, upscale: float = 2.5, rotate: float = 0) -> dict:
     parts = [float(v.strip()) for v in box_str.split(",")]
     if len(parts) != 4:
         raise ValueError("--box must have 4 comma-separated percentages 'x0,y0,x1,y1' in 0..100.")
@@ -285,7 +288,7 @@ def process(args):
             enh = enhance_ink(folio_raw, contrast=args.contrast, sharpness=args.sharpness,
                               channel=args.channel, bg_normalize=args.bg_normalize)
         if args.rotate:
-            stem += f"_rot{args.rotate}"
+            stem += f"_rot{args.rotate:g}"
             if args.mode != "crop":
                 enh = rotate_clockwise(enh, args.rotate)
         f_rep = {"folio": stem, "size": list(enh.size), "deskew_deg": deskew_ang, "outputs": []}
@@ -325,14 +328,18 @@ def main():
     ap.add_argument("--channel", choices=["rgb", "gray", "red"], default="rgb")
     ap.add_argument("--bg-normalize", action="store_true")
     ap.add_argument("--raw", action="store_true")
-    ap.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=0,
-                    help="Clockwise turn in degrees (90/180/270 for rotated marginal derkenars)")
+    ap.add_argument("--rotate", type=float, default=0,
+                    help="Clockwise degrees (negative for counterclockwise). In crop mode, rotate after cropping.")
     ap.add_argument("--contrast", type=float, default=1.35)
     ap.add_argument("--sharpness", type=float, default=1.6)
     args = ap.parse_args()
 
     if not 0 <= args.overlap < 1 or args.dpi < 1 or args.max_side < 1:
         ap.error("Require 0 <= overlap < 1 and positive dpi, max-side.")
+    if not math.isfinite(args.rotate):
+        ap.error("--rotate must be a finite angle.")
+    if any(not math.isfinite(v) or v < 0 for v in (args.contrast, args.sharpness)):
+        ap.error("--contrast and --sharpness must be finite and non-negative.")
     if args.gutter_pct is not None and args.split_spread == "none":
         ap.error("--gutter-pct requires --split-spread.")
     if args.raw and (args.channel != "rgb" or args.bg_normalize):

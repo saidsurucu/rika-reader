@@ -1,8 +1,8 @@
-# Rik'a Harf Anatomisi, Diş-Nokta Dönüşümleri, Bâbıâli vs İzzet Efendi Üslubu ve Ek İstifleri
+# Rik'a Harf Anatomisi, Bâbıâli ve İzzet Efendi Üslupları, Ek İstifleri
 
-*(Kaynaklar: Senem Demirci 2019 [YÖK #605224] s. 29–47 & 139–156; Betül Sayın 2024 [YÖK #920723] s. 137–233 & 273–284; Abdulkadir Yılmaz 1996 [YÖK #51910]; Muhittin Serin, TDV İA "Rik'a"; Mehmet Kanar s. 2–14; Mahmud Bedreddin Yazır 1983)*
+*(Kaynaklar: Senem Demirci 2019 [YÖK #605224] s. 29–47 & 139–156; Betül Sayın 2024 [YÖK #920723] s. 137–233 & 273–284; Abdulkadir Yılmaz 1996 [YÖK #51910]; Muhittin Serin, TDV İA "Rik'a"; Mehmet Kanar [2022](https://dergipark.org.tr/tr/download/article-file/2201170), PDF s. 2–14; Mahmud Bedreddin Yazır 1983)*
 
-Görsel karşılaştırma levhaları (`read_file` ile açın):
+## Görsel karşılaştırma levhaları
 - [plate_01_rika_temel_kurallar_dis_ve_noktalar.png](../resources/plates/plate_01_rika_temel_kurallar_dis_ve_noktalar.png) (Nesih–Rik'a 13 temel farkı, diş/nokta kuralları ve TDV İA özeti)
 - [plate_02_izzet_efendi_hututi_osmaniyye_meskleri.png](../resources/plates/plate_02_izzet_efendi_hututi_osmaniyye_meskleri.png) (Mehmed İzzet Efendi *Hutût-ı Osmâniyye* 1309 müfredat ve mürekkebât meşkleri)
 - [plate_03_rika_harf_olculeri_ve_dort_ekol_mukayesesi.png](../resources/plates/plate_03_rika_harf_olculeri_ve_dort_ekol_mukayesesi.png) (Nokta ölçüleri ve İzzet – Hamdi – Halîm – Hâmid müfred harf mukayesesi)
@@ -14,11 +14,11 @@ Görsel karşılaştırma levhaları (`read_file` ile açın):
 
 ---
 
-## 1. İki Ana Rik'a Üslubu: Bâbıâli (Mümtaz Efendi) vs Mehmed İzzet Efendi
+## 1. Bâbıâli ve Mehmed İzzet Efendi üslupları
 
-Arşiv belgesi okurken elinizdeki yazının hangi üsluba yakın olduğunu belirlemek harf beklentisini doğrudan değiştirir:
+Arşiv rik'asını [rikā‘ (hatt-ı icâze)](https://islamansiklopedisi.org.tr/rika) ile karıştırmayın. [Muhittin Serin'in Osmanlı rik'ası maddesi](https://islamansiklopedisi.org.tr/rika--osmanli) iki üslubun ayırt edici özelliklerini açıklar. Üslup benzerliği tek başına kâtibi veya tarihi belirlemez.
 
-1. **Bâbıâli Rik'ası (*Mümtaz Efendi Üslubu*, 1810–1871) ve *Rik'a Kırması*:**
+1. **Bâbıâli Rik'ası (*Mümtaz Efendi Üslubu*, ö. 1872) ve *Rik'a Kırması***
    - Sadâret, Âmedî, Mektûbî ve nezâret kalemlerindeki resmî müsvedde ve tezkirelerin asıl işlek yazısıdır (`plate_07` hücre 4–5).
    - Harfler daha yatık, sola meyilli, kısa boylu ve birbirine sıkıca bağlıdır; sürat nedeniyle normalde bitişmeyen `ا، د، ذ، ر، ز، و` harfleri bile ince bir kalem iziyle sonraki harfe bağlanabilir (*rik'a kırması*).
 2. **Mehmed İzzet Efendi Rik'ası (*Mekteb-i Sultânî / Matbu Meşk Üslubu*, 1841–1903):**
@@ -27,7 +27,9 @@ Arşiv belgesi okurken elinizdeki yazının hangi üsluba yakın olduğunu belir
 
 ---
 
-## 2. Rik'a Hattının 8 Yapısal Okuma Yasası (`plate_01`)
+## 2. Rik'a hattında sekiz okuma ipucu (`plate_01`)
+
+Meşklerdeki düzenli biçimler hızlı yazıda değişebilir. Bir ipucunu uygulamadan önce aynı kâtibin açık seçilen örneklerini inceleyin.
 
 1. **Dişlerin (*Dendânelerin*) Düzleşmesi:**
    - `س` ve `ش` harfleri başta, ortada ve sonda çoğunlukla **dişsiz düz ve hafif meyilli bir çizgi** halinde çekilir (`بشر`, `شمشک`).

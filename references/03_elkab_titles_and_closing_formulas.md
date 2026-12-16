@@ -12,14 +12,14 @@ python3 scripts/rika_lexicon.py --genre hatime
 
 ## 1. Resmî *Elkâb* (Hitap) Tablosu: Makam ve Rütbe Doğrulaması
 
-XIX. yüzyıl Bâbıâli yazışmalarında muhataba rastgele sıfat yazılmaz; *Salnâme-i Devlet-i Aliyye*'de ilan edilen rütbe karşılığı zorunludur. Hitap satırını doğru okumak muhatabın rütbesini doğrudan verir:
+Tabloyu olası muhatapları daraltmak için kullanın. [Elkâb](https://islamansiklopedisi.org.tr/elkab) ve [arz tezkiresi](https://islamansiklopedisi.org.tr/arz--osmanli) örneklerinde hitaplar dönem, yazışma yönü ve kişisel ilişkiye göre değişir. Aynı sıfat birden çok makam için kullanılabilir. Rütbeyi antet, imza veya bağımsız bir kayıtla sınayın. Girişteki *ma‘rûz-ı çâker* veya *ma‘rûz-ı dâ‘î* ifadeleri tek başına muhatabı belirlemez.
 
 ### A. Sadâret, Meşîhat ve Mülkiye Rütbeleri
 | Rütbe / Makam | Resmî Elkâb (Osmanlıca) | Latin Çeviriyazısı |
 |---|---|---|
-| **Sadrazam (Sadr-ı A'zam)** | `فخامتلو دولتلو افندم حضرتلری` (veya `معروض چاکر کمینه‌لریدر`) | *Fehâmetlü Devletlü Efendim Hazretleri* |
+| **Sadrazam (Sadr-ı A'zam)** | `فخامتلو دولتلو افندم حضرتلری` | *Fehâmetlü Devletlü Efendim Hazretleri* |
 | **Sadâret Ma'zûlleri (Eski Sadrazam)** | `ابهتلو دولتلو حضرتلری` | *Übbehetlü Devletlü Hazretleri* |
-| **Şeyhülislâm** | `دولتلو سماحتلو افندم حضرتلری` (veya `معروض داعی دیرینه‌لریدر`) | *Devletlü Semâhatlü Efendim Hazretleri* |
+| **Şeyhülislâm** | `دولتلو سماحتلو افندم حضرتلری` | *Devletlü Semâhatlü Efendim Hazretleri* |
 | **Emîr-i Mekke / Dârüssaâde Ağası** | `دولتلو سیادتلو` / `دولتلو عنایتلو` | *Devletlü Siyâdetlü* / *Devletlü İnâyetlü* |
 | **Vezîr ve Müşîr (Paşa)** | `دولتلو افندم حضرتلری` | *Devletlü Efendim Hazretleri* |
 | **Rütbe-i Bâlâ (Mâbeyn Başkâtibi, Müsteşar)** | `عطوفتلو افندم حضرتلری` | *Atûfetlü Efendim Hazretleri* |
@@ -85,4 +85,6 @@ Rik'a evrakın sol altındaki tarih satırı genellikle şu iki kalıptan biriyl
 | 12 | `ذی الحجه` (Zilhicce) | **`ذ`** | Dirsekli ve üst noktalı `ذ` |
 
 ### B. Rûmî / Malî Aylar (1 Mart Yılbaşı; 1334/1918'den İtibaren 1 Ocak)
+Betik ay numaralarını yılbaşından bağımsız kullanır. Takvim değişiminde 15 Şubat 1332'yi 1 Mart 1333 izler. 1333 yılı on aydır. [Meclis-i Mebusan, 1 Mart 1333 oturumu](https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/MECMEB/mmbd03ic03c002/mmbd03ic03c002ink046.pdf#page=3) ve [İTÜ Astronomi Kulübü, takvimler](https://astronomi.itu.edu.tr/genel/takvimler-ii/) geçişe ilişkin başvuru kaynaklarıdır.
+
 `مارت` (*Mart* = 3), `نیسان` (*Nîsân* = 4), `مایس` (*Mayıs* = 5), `حزیران` (*Hazîrân* = 6), `تموز` (*Temmûz* = 7), `اغستوس` (*Ağustos* = 8), `ایلول` (*Eylûl* = 9), `تشرین اول` (*Teşrîn-i Evvel* = 10, Ekim), `تشرین ثانی` (*Teşrîn-i Sânî* = 11, Kasım), `کانون اول` (*Kânûn-ı Evvel* = 12, Aralık), `کانون ثانی` (*Kânûn-ı Sânî* = 1, Ocak), `شباط` (*Şubât* = 2).

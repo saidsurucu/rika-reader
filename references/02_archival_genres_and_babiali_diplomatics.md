@@ -1,8 +1,8 @@
 # XIX–XX. Yüzyıl Osmanlı Rik'a Arşiv Belge Türleri ve Bâbıâli Diplomatikası
 
-*(Kaynaklar: Mübahat S. Kütükoğlu, TDV İA "Arzuhal" & "Buyruldu"; Merve Karaman 2018 [YÖK #529754]; Diyadin Akdemir 2019 [YÖK #632198]; Rüveyda Nur Demren 2022 [YÖK #740645]; Zafer Şık 2017 & 2020; Senem Demirci 2019 s. 167–182; Ankara Üni Diplomatika Örnekleri)*
+*(Kaynaklar: Mehmet İpşirli, [Arzuhal](https://islamansiklopedisi.org.tr/arzuhal), Mübahat S. Kütükoğlu, [Buyruldu](https://islamansiklopedisi.org.tr/buyruldu); Merve Karaman 2018 [YÖK #529754]; Diyadin Akdemir 2019 [YÖK #632198]; Rüveyda Nur Demren 2022 [YÖK #740645]; Zafer Şık 2017 & 2020; Senem Demirci 2019 s. 167–182; Ankara Üni Diplomatika Örnekleri)*
 
-Görsel belge levhaları (`read_file` ile açın):
+## Görsel belge levhaları
 - [plate_07_boa_babiali_rika_arsiv_belgeleri.png](../resources/plates/plate_07_boa_babiali_rika_arsiv_belgeleri.png) (BOA `İE.HAT`, `HAT`, `MFB` Gülhane Hatt-ı Hümâyûnu, `AMD`, `A.MKT.UM`, `MF.İBT` örnekleri)
 - [plate_08_cozumlu_boa_tezkire_ornekleri.png](../resources/plates/plate_08_cozumlu_boa_tezkire_ornekleri.png) (Çözümlü BOA Bâbıâli tezkire türleri)
 - [plate_09_cozumlu_arzuhal_ve_derkenar_ornekleri.png](../resources/plates/plate_09_cozumlu_arzuhal_ve_derkenar_ornekleri.png) (TDV İA Arzuhal şeması ve çözümlü arzuhal + buyuruldu örnekleri)
@@ -45,20 +45,21 @@ Sadâret, nezâretler ve Mâbeyn arasındaki resmî yazışma belgesidir:
 
 ## 3. İrâde-i Seniyye (*Mâbeyn-i Hümâyûn Başkitâbeti Tebliği*)
 
-1832 sonrası *Hatt-ı Hümâyûn* usulünün yerini alan padişah onayı belgesidir (BOA `İ..` fonu). Tipik olarak aynı yaprağın **üst yarısında Sadâret Tezkiresi (*Tezkire-i Sâmiye*)**, **alt veya sol-alt yarısında ise Mâbeyn Başkâtibinin rik'a tebliği** bulunur:
+1830'lardan itibaren padişahın emrini bildiren [irâde-i seniyye](https://islamansiklopedisi.org.tr/irade-i-seniyye) örneklerinde Sadâret tezkiresi ile Mâbeyn Başkâtibinin tebliği aynı yaprakta bulunabilir. İki metnin tarihlerini, yazı ellerini ve imzalarını ayırın. Re'sen irâdelerde ayrıca bir arz tezkiresi aramayın.
 - **Kalıp Giriş:** `رسیدهٔ دست تعظیم اولان اشبو تذکرهٔ سامیهٔ صدارت‌پناهیلری (وکالت‌پناهیلری) ملفوفاتیله برابر منظور عالی بیورلمش...`
 - **İrâde Hükmü:** `... متعلق و شرف‌صدور بیوریلان ارادهٔ سنیهٔ جناب خلافت‌پناهی (پادشاهی) منطوق منیفی اوزره...`
 - **Kapanış ve İmza:** `اول بابده امر و فرمان حضرت ولی الامرکدر` + çift tarih + `سرکاتب حضرت شهریاری بنده [تحسین / ثریا / علی جواد / علی فؤاد / خالد ضیا]`.
 
 ---
 
-## 4. Mazbata, Tahrîrât, Telgrafnâme ve Temessük (`plate_10`)
+## 4. Mazbata, Tahrîrât, Telgrafnâme, Mektup ve Temessük
 
 - **Meclis Mazbatası (BOA `MV.`, `ŞD.`, Vilâyet/Liva İdare Meclisleri):** Komisyon veya meclis karar metninin altında başkan ve azâların mühür/imzaları **oval halka veya yatay sıra** halinde dizilir. Muhalif üye varsa mührünün üstüne `مخالفم` veya gerekçeli şerh düşer.
 - **Tahrîrât ve Şukka (`BEO`, `DH.MKT`, `HR.MKT`):** Merkezden taşraya veya taşradan merkeze gönderilen resmî yazılardır. Kalemdeki arşiv kopyası çoğu kez **müsvedde (*tesvîd*)** halindedir: üzeri çizilmiş kelimeler, satır arası düzeltmeler ve kenarda `مبیضه ویرلدی` (*mübeyyize verildi* = temize çekildi), `صح`, `مقابله` işaretleri taşır.
 - **Telgrafnâme:** Matbu tablo içinde çıkış merkezi, numara, kelime adedi, tarih/saat (alaturka veya alafranga) ve el yazısı rik'a metin yer alır; şifreli telgraflarda rakam gruplarının satır üstüne kalemce çözülmüş rik'a metni yazılır.
+- **Mektup (`plate_10`, üst sıra)** — Hitap, muhabbet veya dua ibaresi, konu, kapanış ve imzaları ayırın. Örnekte `الحقیر` (*el-hakîr*) her imza sahibinin adından önce gelir. İmzaların altındaki `وصل` (*vusile*) kaydı varışa ilişkindir. Bu iki Hicrî tarih farklı işlemleri gösterir. Özel mektuplarda hitap ve imza yerleri değişebilir. [TDV İA, Mektup](https://islamansiklopedisi.org.tr/mektup)
 - **Temessük / Hüccet / Senet ve *Evrâk-ı Sahîha* Damgaları (`plate_10`, `plate_13`):**
-  - `باعث تحریر تمسک (حروف / سند) اولدر که...` girişiyle başlar; borç, ibrâ, kira veya satış tutarını **hem rakamla hem yazıyla** belirtir, altta `بنده` imzası/mührü ve sağ/sol altta `شهود الحال` (*şühûdü'l-hâl* = şahitler) listesi yer alır.
+  - `باعث تحریر تمسک (حروف / سند) اولدر که...` olası girişlerden biridir. `plate_10` alt sıradaki örnekte *vech-i tahrîr-i hurûf* ile başlayan metni karşılaştırın. Hem rakamla hem yazıyla tutar verilmişse ikisini ayrı okuyun. Varsa `بنده` imzası, mühür ve `شهود الحال` (*şühûdü'l-hâl*) listesini ayrıca kaydedin.
   - **1845 (*H. 1261*) Sonrası *Evrâk-ı Sahîha* Denetimi (Merve Karaman 2018, `plate_13`):** Resmî arzuhal, mazbata, ilâm ve her türlü borç/ibrâ/kefâlet senedi Hazine'nin bastığı damgalı kağıtlara (*varaka-i sahîha*) yazılır:
     1. **Varaka-i Maktûa (Sabit Harçlı Kağıt):** Arzuhal (`قیمت غروش ١` veya `٣٠ پاره`), âdî mazbata ve ilâmlarda kağıdın tepesinde tuğralı/ay-yıldızlı soğuk veya siyah mürekkepli **`ورقهٔ صحیحه` / `تمغای دولت علیه`** damgası bulunur (`plate_13` Hücre 2, 5, 6).
     2. **Varaka-i Nisbiyye (Meblağ Aralıklı Senet Kağıdı):** Borç, poliçe, ibrâ ve mübâyaa senetlerinde üstteki damgada kağıdın **hangi meblağ aralığı için geçerli olduğu** matbu olarak yazar (ör. `بش یوز غروشدن بیک غروشه قدر سند یازلمق ایچون ورقه در — قیمت غروش ١`, `plate_13` Hücre 1, 3, 4). Senet metni içindeki borç/satış rakamını okurken tepedeki *evrâk-ı nisbiyye* tavan tutarıyla çapraz kontrol edin!

@@ -4,13 +4,14 @@ rika_date_and_doc_audit.py — Dual Hicrî-Rûmî Date Cross-Validator & Bâbı�
 
 Exit codes for `dual-date` and `audit`:
   0 : All checks passed
-  1 : Date discrepancy (> tolerance) or diplomatic mismatch detected
+  1 : Date/weekday discrepancy, diplomatic mismatch, or no applicable checks
   2 : Invalid CLI or JSON input
 """
 
 import argparse
 import datetime
 import json
+import re
 import sys
 import unicodedata
 
@@ -32,7 +33,7 @@ RUMI_MONTHS = {
 RANK_ELKAB_KEYWORDS = {
     "sadrazam": ("فخامتلو", "fehametlu"),
     "sadaret_mazulu": ("ابهتلو", "ubbehetlu"),
-    "seyhulislam": ("دولتلو سماحتلو", "semahatlu"),
+    "seyhulislam": ("دولتلو سماحتلو", "devletlu semahatlu"),
     "vezir_musir": ("دولتلو", "devletlu"),
     "bala": ("عطوفتلو", "atufetlu"),
     "ula_evvel": ("سعادتلو افندم حضرتلری", "saadetlu efendim hazretleri"),
@@ -47,13 +48,38 @@ RANK_ELKAB_KEYWORDS = {
     "patrik_hahambasi": ("رتبتلو", "rutbetlu"),
 }
 
-VALID_GENRES = {"arzuhal", "tezkire", "irade", "mazbata", "tahrirat", "telgraf", "mektub", "temessuk"}
+VALID_GENRES = {"arzuhal", "tezkire", "irade", "mazbata", "tahrirat", "telgraf", "mektub", "temessuk", "derkenar"}
+
+# Match distinctive endings. The word "irâde" alone also occurs in the body.
+VELIYYUL_EMR = ("ولی الامرکدر", "ولی الامر", "veliyyü'l-emrindir", "veliyyü'l-emr")
+HATIME_ENDINGS = {
+    "irade": VELIYYUL_EMR,
+    "mazbata": VELIYYUL_EMR,
+    "arzuhal": ("من له الامرکدر", "من له الامر", "men-lehü'l-emrindir", "men-lehü'l-emr") + VELIYYUL_EMR,
+    "tezkire": ("اراده افندمکدر", "اراده افندم حضرتلرینکدر", "irâde efendimindir",
+                "irâde efendim hazretlerinindir") + VELIYYUL_EMR,
+}
 
 
 def _fold(s: str) -> str:
-    folded = s.replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
-    d = unicodedata.normalize("NFD", folded)
-    return "".join(c for c in d if not unicodedata.combining(c) and c not in ("'", "’", "‘", "-", "\u200c"))
+    folded = unicodedata.normalize("NFKD", s.lower().replace("ı", "i"))
+    folded = folded.translate(str.maketrans("\u064a\u0643", "یک", "'’‘-\u200c\u0640"))
+    text = "".join(c for c in folded if not unicodedata.combining(c))
+    return " ".join(text.split())
+
+
+def _matches_rank(rank: str, elkab: str) -> bool:
+    # Longer titles can contain an entire shorter salutation.
+    words = " " + re.sub(r"\W+", " ", _fold(elkab)) + " "
+    matches = {key for key, markers in RANK_ELKAB_KEYWORDS.items()
+               if any(f" {_fold(marker)} " in words for marker in markers)}
+    if "seyhulislam" in matches:
+        matches.discard("kazasker")
+    if matches & {"sadrazam", "sadaret_mazulu", "seyhulislam", "bala"}:
+        matches.discard("vezir_musir")
+    if "ula_evvel" in matches:
+        matches.discard("ula_sani")
+    return rank in matches
 
 
 def _hijri_start(year: int) -> datetime.date:
@@ -78,11 +104,11 @@ def _march_entry(year: int):
 
 
 def convert_date(year: int, month: int = None, day: int = 1, cal: str = "hijri") -> dict:
-    if any(isinstance(x, bool) for x in (year, month, day)):
+    if type(year) is not int or type(day) is not int or (month is not None and type(month) is not int):
         raise ValueError("Tarih alanları tam sayı olmalı.")
     if month is None:
         month = 3 if cal == "mali" and year <= 1333 else 1
-    if year < 1 or not 1 <= month <= 12 or not 1 <= day <= 31:
+    if not 1 <= year <= datetime.MAXYEAR or not 1 <= month <= 12 or not 1 <= day <= 31:
         raise ValueError("Geçersiz yıl, ay veya gün.")
     if cal == "hijri":
         leap = ((11 * year + 14) % 30) < 11
@@ -146,8 +172,8 @@ def _diagnose_dual_delta(delta_days: int) -> list:
     hints = []
     if abs_d in (1, 2):
         hints.append("1–2 günlük fark Hicrî hilâl (rü'yet-i hilâl) gözlemi ile hesabî takvim farkından kaynaklanabilir.")
-    if abs_d in (1, 10, 20):
-        hints.append(f"Gün farkı ({delta_days}): Rik'a el yazısında ٢↔٣ (fark 1 veya 10), ١↔٢ veya ٠↔٥ rakam benzerliğini 2.5x kesitle kontrol edin.")
+    if abs_d in (1, 10):
+        hints.append(f"Gün farkı ({delta_days}): Rik'a el yazısında ٢↔٣, ١↔٢ veya ٦↔٧ rakam benzerliğini 2.5x kesitle kontrol edin.")
     if 4 <= abs_d <= 6:
         hints.append("4–6 günlük fark: Rik'a el yazısında ٠ (nokta sıfır) ile ٥ (halka 5) veya ١ ile ٦ karışmış olabilir.")
     if 28 <= abs_d <= 31:
@@ -161,34 +187,42 @@ def _diagnose_dual_delta(delta_days: int) -> list:
     return hints
 
 
+def _convert_ymd(ymd, cal):
+    if not isinstance(ymd, (list, tuple)) or len(ymd) != 3 or any(type(v) is not int for v in ymd):
+        raise ValueError(f"{cal} tarihi [yıl, ay, gün] şeklinde 3 tam sayı olmalı.")
+    return convert_date(*ymd, cal=cal)
+
+
+def _check_weekday(stated, info, diagnostics):
+    if stated is None:
+        return None
+    if not isinstance(stated, str) or not stated.strip():
+        raise ValueError("weekday boş olmayan bir metin olmalı.")
+    ottoman = info["weekday_ottoman"]
+    variants = (info["weekday_tr"], ottoman, ottoman.split()[-1])
+    if _fold(stated) in {_fold(name) for name in variants}:
+        return True
+    diagnostics.append(f"Yazılı gün ({stated}) hesaplanan günle ({info['weekday_tr']}) uyuşmuyor.")
+    return False
+
+
 def check_dual_date(hijri_ymd, mali_ymd, tolerance_days: int = 2, stated_weekday: str = None) -> dict:
-    if len(hijri_ymd) != 3 or len(mali_ymd) != 3:
-        raise ValueError("Hicrî ve Malî tarihler [yıl, ay, gün] şeklinde 3 tam sayı olmalı.")
-    h_info = convert_date(int(hijri_ymd[0]), int(hijri_ymd[1]), int(hijri_ymd[2]), cal="hijri")
-    m_info = convert_date(int(mali_ymd[0]), int(mali_ymd[1]), int(mali_ymd[2]), cal="mali")
+    if type(tolerance_days) is not int or tolerance_days < 0:
+        raise ValueError("Gün toleransı negatif olmayan bir tam sayı olmalı.")
+    h_info = _convert_ymd(hijri_ymd, "hijri")
+    m_info = _convert_ymd(mali_ymd, "mali")
     g_h = datetime.date.fromisoformat(h_info["gregorian_approx"])
     g_m = datetime.date.fromisoformat(m_info["gregorian_approx"])
     delta = (g_h - g_m).days
-    passed = abs(delta) <= tolerance_days
-
-    weekday_ok = None
-    if stated_weekday:
-        sw = _fold(stated_weekday)
-        weekday_ok = (sw in _fold(m_info["weekday_tr"]) or sw in _fold(m_info["weekday_ottoman"]) or stated_weekday.strip() in m_info["weekday_ottoman"])
-        if not weekday_ok:
-            passed = False
-
-    diags = [] if abs(delta) <= 1 else _diagnose_dual_delta(delta)
-    if weekday_ok is False:
-        diags.append(f"Yazılı haftanın günü ('{stated_weekday}') Rûmî tarihin günüyle ('{m_info['weekday_tr']}') uyuşmuyor.")
-
+    diags = _diagnose_dual_delta(delta) if delta else []
+    weekday_ok = _check_weekday(stated_weekday, m_info, diags)
     return {
         "hijri": h_info,
         "mali": m_info,
         "delta_days_hijri_minus_mali": delta,
         "tolerance_days": tolerance_days,
         "weekday_match": weekday_ok,
-        "passed": passed,
+        "passed": abs(delta) <= tolerance_days and weekday_ok is not False,
         "diagnostics": diags,
     }
 
@@ -196,79 +230,103 @@ def check_dual_date(hijri_ymd, mali_ymd, tolerance_days: int = 2, stated_weekday
 def audit_document(payload: dict) -> dict:
     if not isinstance(payload, dict):
         raise ValueError("Denetim girdisi bir JSON nesnesi olmalı.")
-    genre = str(payload.get("genre", "")).strip().lower()
+    text_fields = {"genre", "weekday", "recipient_rank", "elkab", "hatime"}
+    for key in text_fields.intersection(payload):
+        if not isinstance(payload[key], str) or not payload[key].strip():
+            raise ValueError(f"{key} boş olmayan bir metin olmalı.")
+    genre = payload.get("genre", "").strip().lower()
     if genre and genre not in VALID_GENRES:
         raise ValueError(f"Bilinmeyen belge türü: {genre}. Geçerli türler: {sorted(VALID_GENRES)}")
 
-    report = {"genre": genre or None, "checks": [], "assumptions": [], "all_passed": True}
+    checks, notes = [], []
+    extra = payload.keys() - text_fields - {"hijri", "mali", "tolerance_days"}
+    if extra:
+        notes.append("Otomatik denetime girmeyen alanlar: " + ", ".join(sorted(extra)))
+    weekday = payload.get("weekday")
+    calendars = payload.keys() & {"hijri", "mali"}
+    if "tolerance_days" in payload and len(calendars) != 2:
+        raise ValueError("tolerance_days yalnızca çift tarihle kullanılabilir.")
+    if weekday and not calendars:
+        raise ValueError("weekday denetimi için en az bir tarih gerekli.")
 
-    if "hijri" in payload and "mali" in payload:
-        tol = int(payload.get("tolerance_days", 2))
-        dd = check_dual_date(payload["hijri"], payload["mali"], tolerance_days=tol, stated_weekday=payload.get("weekday"))
-        if not dd["passed"]:
-            report["all_passed"] = False
-        report["checks"].append({
+    if len(calendars) == 2:
+        dd = check_dual_date(payload["hijri"], payload["mali"], payload.get("tolerance_days", 2), weekday)
+        mali = dd["mali"]
+        checks.append({
             "check": "dual_calendar_sync",
             "hijri_gregorian": dd["hijri"]["gregorian_approx"],
-            "mali_gregorian": dd["mali"]["gregorian_approx"],
-            "weekday_tr": dd["mali"]["weekday_tr"],
+            "mali_gregorian": mali["gregorian_approx"],
+            "weekday_tr": mali["weekday_tr"],
+            "weekday_match": dd["weekday_match"],
             "delta_days": dd["delta_days_hijri_minus_mali"],
+            "tolerance_days": dd["tolerance_days"],
             "passed": dd["passed"],
             "diagnostics": dd["diagnostics"],
         })
-    elif "hijri" in payload:
-        h = convert_date(*payload["hijri"], cal="hijri")
-        report["checks"].append({"check": "single_hijri_date_valid", "gregorian_approx": h["gregorian_approx"], "weekday_tr": h["weekday_tr"], "passed": True, "diagnostics": []})
-    elif "mali" in payload:
-        m = convert_date(*payload["mali"], cal="mali")
-        report["checks"].append({"check": "single_mali_date_valid", "gregorian_approx": m["gregorian_approx"], "weekday_tr": m["weekday_tr"], "passed": True, "diagnostics": []})
+        if mali["note"]:
+            notes.append(mali["note"])
+    elif calendars:
+        cal = next(iter(calendars))
+        info = _convert_ymd(payload[cal], cal)
+        diags = []
+        weekday_ok = _check_weekday(weekday, info, diags)
+        checks.append({
+            "check": f"single_{cal}_date_valid",
+            "gregorian_approx": info["gregorian_approx"],
+            "weekday_tr": info["weekday_tr"],
+            "weekday_match": weekday_ok,
+            "passed": weekday_ok is not False,
+            "diagnostics": diags,
+        })
+        if info.get("note"):
+            notes.append(info["note"])
+    if "hijri" in calendars:
+        notes.append("Hicrî karşılık hesabîdir. Hilâl gözlemiyle fark olabilir.")
 
-    if "recipient_rank" in payload and "elkab" in payload:
-        rk = str(payload["recipient_rank"]).strip().lower()
-        if rk not in RANK_ELKAB_KEYWORDS:
-            raise ValueError(f"Bilinmeyen recipient_rank: {rk}. Geçerli anahtarlar: {sorted(RANK_ELKAB_KEYWORDS)}")
-        elkab_raw = str(payload["elkab"])
-        ef = _fold(elkab_raw)
+    rk = payload.get("recipient_rank", "").strip().lower()
+    if rk and rk not in RANK_ELKAB_KEYWORDS:
+        raise ValueError(f"Bilinmeyen recipient_rank: {rk}. Geçerli anahtarlar: {sorted(RANK_ELKAB_KEYWORDS)}")
+    if rk and "elkab" in payload:
+        elkab_raw = payload["elkab"]
         expected_tokens = RANK_ELKAB_KEYWORDS[rk]
-        ok_e = any((tok in elkab_raw) or (_fold(tok) in ef) for tok in expected_tokens)
-        if not ok_e:
-            report["all_passed"] = False
-        report["checks"].append({
+        ok_e = _matches_rank(rk, elkab_raw)
+        checks.append({
             "check": "salname_elkab_rank_match",
             "recipient_rank": rk,
             "stated_elkab": elkab_raw,
             "expected_markers": list(expected_tokens),
             "passed": ok_e,
-            "diagnostics": [] if ok_e else [f"'{rk}' rütbesi için beklenen Salnâme elkâbı ({expected_tokens[0]}) okunan hitapla uyuşmuyor (erken dönem/özel mektup istisnası değilse harf iskeletini kontrol edin)."],
+            "diagnostics": [] if ok_e else [
+                f"'{rk}' için beklenen elkâb ({expected_tokens[0]}) ile uyum doğrulanamadı. "
+                "Dönemi, yazışmanın yönünü ve hitabın tamamını kontrol edin."
+            ],
         })
+    elif rk or "elkab" in payload:
+        notes.append("Rütbe denetimi için recipient_rank ve elkab birlikte gerekli.")
 
-    if genre == "irade" and "hatime" in payload:
-        ht = str(payload["hatime"])
-        ok_h = ("ولی الامر" in ht) or ("veliyyu" in _fold(ht)) or ("اراده" in ht)
-        if not ok_h:
-            report["all_passed"] = False
-        report["checks"].append({
-            "check": "irade_hatime_formula",
-            "stated_hatime": ht,
-            "passed": ok_h,
-            "diagnostics": [] if ok_h else ["İrâde tebliğlerinde hâtime genellikle 'ol bâbda emr ü fermân hazret-i veliyyü'l-emrindir' kalıbındadır."],
-        })
-    elif genre == "arzuhal" and "hatime" in payload:
-        ht = str(payload["hatime"])
-        ok_h = ("من له الامر" in ht) or ("ولی الامر" in ht) or ("menlehu" in _fold(ht)) or ("veliyyu" in _fold(ht))
-        if not ok_h:
-            report["all_passed"] = False
-        report["checks"].append({
-            "check": "arzuhal_hatime_formula",
-            "stated_hatime": ht,
-            "passed": ok_h,
-            "diagnostics": [] if ok_h else ["Arzuhallerde hâtime genellikle 'ol bâbda emr ü fermân hazret-i men-lehü'l-emrindir' kalıbındadır."],
-        })
-
-    if not report["checks"]:
-        report["all_passed"] = False
-        report["assumptions"].append("Denetlenecek tarih veya elkâb/hâtime alanı verilmedi.")
-    return report
+    if "hatime" in payload:
+        if genre in HATIME_ENDINGS:
+            ht = payload["hatime"]
+            ending = _fold(ht).rstrip(" .،,؛!").replace(" ", "").replace("ڭ", "ک")
+            patterns = HATIME_ENDINGS[genre]
+            ok_h = any(ending.endswith(_fold(p).replace(" ", "")) for p in patterns)
+            checks.append({
+                "check": f"{genre}_hatime_formula",
+                "stated_hatime": ht,
+                "passed": ok_h,
+                "diagnostics": [] if ok_h else [
+                    f"{genre} için bilinen hâtime kalıplarıyla uyuşmuyor. "
+                    f"Örneğin '{patterns[0]}' ile karşılaştırın ve dönem farkını gözetin."
+                ],
+            })
+        else:
+            notes.append("Bu belge türü için otomatik hatime denetimi yok.")
+    if not checks:
+        notes.append("Denetlenebilen tarih, elkâb veya hâtime bulunamadı.")
+    return {
+        "genre": genre or None, "checks": checks, "assumptions": notes,
+        "all_passed": bool(checks) and all(c["passed"] for c in checks),
+    }
 
 
 def main():
@@ -277,8 +335,8 @@ def main():
 
     p_dt = sub.add_parser("date", help="Convert Hijri or Rûmî/Malî date to Gregorian + weekday")
     p_dt.add_argument("year", type=int)
-    p_dt.add_argument("month", type=int, nargs="?")
-    p_dt.add_argument("day", type=int, nargs="?", default=1)
+    p_dt.add_argument("month", type=int, nargs="?", help="Defaults to the first month of the calendar year")
+    p_dt.add_argument("day", type=int, nargs="?", help="Defaults to the first day of the month")
     p_dt.add_argument("--calendar", choices=["hijri", "mali"], default="hijri")
 
     p_dd = sub.add_parser("dual-date", help="Cross-check paired Hijri and Rûmî/Malî dates on an Ottoman Rik'a document")
@@ -293,7 +351,10 @@ def main():
     args = ap.parse_args()
     try:
         if args.cmd == "date":
-            out = convert_date(args.year, args.month, args.day, cal=args.calendar)
+            out = convert_date(args.year, args.month, args.day if args.day is not None else 1, cal=args.calendar)
+            if args.day is None:
+                out["assumption"] = ("Yılın ilk günü esas alındı." if args.month is None
+                                     else "Ayın ilk günü esas alındı.")
             print(json.dumps(out, ensure_ascii=False, indent=2))
             return
         if args.cmd == "dual-date":
@@ -310,7 +371,7 @@ def main():
             out = audit_document(json.loads(raw))
             print(json.dumps(out, ensure_ascii=False, indent=2))
             sys.exit(0 if out["all_passed"] else 1)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, OverflowError) as exc:
         ap.error(str(exc))
 
 
